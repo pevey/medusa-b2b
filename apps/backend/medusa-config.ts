@@ -16,15 +16,22 @@ module.exports = defineConfig({
       cookieSecret: process.env.COOKIE_SECRET,
     },
   },
-  modules: {
-    [COMPANY_MODULE]: {
+  featureFlags: {
+    "rbac": true,
+  },
+  modules: [
+    {
       resolve: "./modules/company",
     },
-    [QUOTE_MODULE]: {
+    {
       resolve: "./modules/quote",
     },
-    [APPROVAL_MODULE]: {
+    {
       resolve: "./modules/approval",
     },
-  },
+	 {
+		resolve: '@medusajs/medusa/rbac',
+		options: {}
+	 },
+  ],
 });

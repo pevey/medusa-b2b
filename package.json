@@ -24,6 +24,9 @@
     "overrides": {
       "@types/react": "19.0.5",
       "@types/react-dom": "19.0.5"
+    },
+    "patchedDependencies": {
+      "@medusajs/rbac@2.17.0": "patches/@medusajs__rbac@2.17.0.patch"
     }
   }
 }
