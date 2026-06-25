@@ -1,32 +1,34 @@
 {
-  "name": "b2b-starter",
-  "packageManager": "pnpm@9.15.0",
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "lint": "turbo run lint",
-    "test": "turbo run test",
-    "test:integration:http": "turbo run test:integration:http",
-    "test:integration:modules": "turbo run test:integration:modules",
-    "test:unit": "turbo run test:unit",
-    "clean": "turbo run clean && rm -rf node_modules"
-  },
-  "devDependencies": {
-    "@medusajs/eslint-plugin": "2.16.0",
-    "eslint": "^9.13.0",
-    "jiti": "^2.7.0",
-    "turbo": "^2.3.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "@types/react": "19.0.5",
-      "@types/react-dom": "19.0.5"
-    },
-    "patchedDependencies": {
-      "@medusajs/rbac@2.17.0": "patches/@medusajs__rbac@2.17.0.patch"
-    }
-  }
+	"name": "b2b-starter",
+	"private": true,
+	"packageManager": "yarn@4.13.0+sha512.5c20ba010c99815433e5c8453112165e673f1c7948d8d2b267f4b5e52097538658388ebc9f9580656d9b75c5cc996f990f611f99304a2197d4c56d21eea370e7",
+	"engines": {
+		"node": ">=20"
+	},
+	"workspaces": [
+		"apps/*"
+	],
+	"scripts": {
+		"dev": "turbo run dev",
+		"prebuild": "node ./scripts/check-node-version.cjs && node ./scripts/dedupe-medusa.cjs",
+		"build": "turbo run build",
+		"lint": "turbo run lint",
+		"test": "turbo run test",
+		"test:integration:http": "turbo run test:integration:http",
+		"test:integration:modules": "turbo run test:integration:modules",
+		"test:unit": "turbo run test:unit",
+		"clean": "turbo run clean && rm -rf node_modules"
+	},
+	"devDependencies": {
+		"@medusajs/eslint-plugin": "2.16.0",
+		"eslint": "^9.13.0",
+		"jiti": "^2.7.0",
+		"turbo": "^2.3.3"
+	},
+	"resolutions": {
+		"@types/react": "19.0.5",
+		"@types/react-dom": "19.0.5",
+		"@medusajs/rbac@2.17.0": "patch:@medusajs/rbac@npm%3A2.17.0#./.yarn/patches/@medusajs-rbac-npm-2.17.0.patch",
+		"@medusajs/event-bus-redis@npm:2.17.0": "patch:@medusajs/event-bus-redis@npm%3A2.17.0#~/.yarn/patches/@medusajs-event-bus-redis-npm-2.17.0-603f487ef8.patch"
+	}
 }
